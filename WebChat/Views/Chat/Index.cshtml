@@ -1,0 +1,52 @@
+@model List<WebChat.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Web Chat";
+}
+
+<h2>Web Chat</h2>
+
+<hr />
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        <h4>Contacts</h4>
+
+        <ul class="list-group">
+
+            @foreach (var user in Model)
+            {
+                <li class="list-group-item d-flex justify-content-between">
+
+                    <span>
+                        @user.DisplayName
+                        <br />
+                        <small>@user.Email</small>
+                    </span>
+
+                    <a asp-action="Private" asp-route-id="@user.Id" class="btn btn-primary btn-sm">
+
+                        Chat
+
+                    </a>
+
+                </li>
+            }
+
+        </ul>
+
+    </div>
+
+    <div class="col-md-8">
+
+        <div class="alert alert-info">
+
+            Select a user from the contact list to start chatting.
+
+        </div>
+
+    </div>
+
+</div>

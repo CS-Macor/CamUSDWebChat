@@ -1,0 +1,156 @@
+﻿@{
+    ViewData["Title"] = "CamUSD Web Chat";
+}
+
+<div class="text-center mt-4">
+
+    <h1 class="display-4">
+        CamUSD Web Chat
+    </h1>
+
+    <p class="lead">
+        Secure Private Messaging System using
+        ASP.NET Core MVC, Identity and SignalR
+    </p>
+
+</div>
+
+<hr />
+
+<div class="row mt-4">
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm mb-3">
+
+            <div class="card-header bg-primary text-white">
+                Private Chat
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    Send and receive real-time private messages.
+                </p>
+
+                <a asp-controller="Chat" asp-action="Index" class="btn btn-primary">
+                    Open Chat
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm mb-3">
+
+            <div class="card-header bg-success text-white">
+                My Profile
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    Update your personal information.
+                </p>
+
+                <a asp-controller="Profile" asp-action="Index" class="btn btn-success">
+                    Profile
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm mb-3">
+
+            <div class="card-header bg-warning text-dark">
+                Contacts
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    Browse registered users.
+                </p>
+
+                <a asp-controller="Contact" asp-action="Index" class="btn btn-warning">
+                    Contacts
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="row">
+
+        <div class="col-md-12">
+
+            <div class="card shadow-sm border-danger">
+
+                <div class="card-header bg-danger text-white">
+                    Administrator
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        Manage users, monitor chats and administer the system.
+                    </p>
+
+                    <a asp-controller="Admin" asp-action="Index" class="btn btn-danger">
+                        Admin Panel
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+}
+
+<hr />
+
+<div class="mt-4">
+
+    <h4>Project Features</h4>
+
+    <ul>
+
+        <li>✔ ASP.NET Core MVC</li>
+
+        <li>✔ ASP.NET Core Identity</li>
+
+        <li>✔ SQLite Database</li>
+
+        <li>✔ SignalR Real-time Messaging</li>
+
+        <li>✔ Private Chat</li>
+
+        <li>✔ Contact List</li>
+
+        <li>✔ User Profile</li>
+
+        <li>✔ Administrator Role</li>
+
+        <li>✔ Chat History (only Admin to access) </li>
+
+
+    </ul>
+
+</div>

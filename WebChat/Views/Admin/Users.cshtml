@@ -1,0 +1,49 @@
+@model List<WebChat.Models.ApplicationUser>
+
+<h2>Users</h2>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+            <th>Email</th>
+            <th>Display Name</th>
+            <th>Online With Chat</th>
+            <th>Action</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var user in Model)
+        {
+            <tr>
+
+                <td>@user.Email</td>
+
+                <td>@user.DisplayName</td>
+
+                <td>
+
+                    @(user.IsOnline ? "🟢 Online" : "⚪ Offline")
+
+                </td>
+
+                <td>
+
+                    <a asp-action="Details" asp-route-id="@user.Id" class="btn btn-primary btn-sm">
+
+                        Details
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

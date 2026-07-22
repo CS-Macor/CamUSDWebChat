@@ -1,0 +1,94 @@
+@model List<WebChat.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Contacts";
+}
+
+<div class="container mt-4">
+
+    <h2>Contacts</h2>
+
+    <hr />
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">
+            No contacts found.
+        </div>
+    }
+    else
+    {
+        <table class="table table-hover table-bordered align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th style="width:60px;">#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th style="width:120px;">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @{
+                    int i = 1;
+                }
+
+                @foreach (var user in Model)
+                {
+                    <tr>
+
+                        <td>@i</td>
+
+                        <td>
+                            @if (string.IsNullOrWhiteSpace(user.DisplayName))
+                            {
+                                @user.UserName
+                            }
+                            else
+                            {
+                                @user.DisplayName
+                            }
+                        </td>
+
+                        <td>@user.Email</td>
+
+                        <td>
+                            @if (user.IsOnline)
+                            {
+                                <span class="badge bg-success">
+                                    Online
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    Offline
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+
+                            <a asp-controller="Chat" asp-action="Private" asp-route-id="@user.Id"
+                               class="btn btn-primary btn-sm">
+
+                                Chat
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    i++;
+                }
+
+            </tbody>
+
+        </table>
+    }
+
+</div>

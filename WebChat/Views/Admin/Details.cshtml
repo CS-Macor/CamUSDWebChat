@@ -1,0 +1,115 @@
+@model WebChat.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "User Details";
+}
+
+<h2>User Details</h2>
+
+<hr />
+
+<div class="card">
+
+    <div class="card-header">
+        <h4>@Model.DisplayName</h4>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th style="width:220px;">User ID</th>
+                <td>@Model.Id</td>
+            </tr>
+
+            <tr>
+                <th>Email</th>
+                <td>@Model.Email</td>
+            </tr>
+
+            <tr>
+                <th>Username</th>
+                <td>@Model.UserName</td>
+            </tr>
+
+            <tr>
+                <th>Display Name</th>
+                <td>@Model.DisplayName</td>
+            </tr>
+
+            <tr>
+                <th>Email Confirmed</th>
+                <td>
+                    @(Model.EmailConfirmed ? "✔ Yes" : "✖ No")
+                </td>
+            </tr>
+
+            <tr>
+                <th>Online Status</th>
+                <td>
+                    @(Model.IsOnline ? "🟢 Online" : "⚪ Offline")
+                </td>
+            </tr>
+
+            <tr>
+                <th>Last Seen</th>
+                <td>@Model.LastSeen.ToString("yyyy-MM-dd HH:mm:ss")</td>
+            </tr>
+
+            <tr>
+                <th>Phone Number</th>
+                <td>@(string.IsNullOrEmpty(Model.PhoneNumber) ? "-" : Model.PhoneNumber)</td>
+            </tr>
+
+            <tr>
+                <th>Phone Confirmed</th>
+                <td>
+                    @(Model.PhoneNumberConfirmed ? "✔ Yes" : "✖ No")
+                </td>
+            </tr>
+
+            <tr>
+                <th>Two Factor Enabled</th>
+                <td>
+                    @(Model.TwoFactorEnabled ? "Enabled" : "Disabled")
+                </td>
+            </tr>
+
+            <tr>
+                <th>Lockout Enabled</th>
+                <td>
+                    @(Model.LockoutEnabled ? "Yes" : "No")
+                </td>
+            </tr>
+
+            <tr>
+                <th>Lockout End</th>
+                <td>@Model.LockoutEnd</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <div class="card-footer">
+
+        <a asp-action="Users" class="btn btn-secondary">
+            Back
+        </a>
+
+        <form asp-action="Delete" method="post" style="display:inline;">
+
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this user?');">
+
+                Delete User
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

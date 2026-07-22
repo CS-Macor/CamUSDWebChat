@@ -1,0 +1,61 @@
+@model WebChat.Models.ChatHistory
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>ChatHistory</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Message)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Message)
+        </dd>
+
+       
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.SentTime)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.SentTime)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.IsSeen)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.IsSeen)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Sender)
+        </dt>
+        @* <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Sender.Id)
+        </dd> *@
+        <dd class="col-sm-10">
+            @(Model.Sender?.Email ?? "Unknown")
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Receiver)
+        </dt>
+
+        @* <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Receiver.Id)
+        </dd> *@
+        <dd class="col-sm-10">
+            @(Model.Receiver?.Email ?? "Unknown")
+        </dd>
+
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

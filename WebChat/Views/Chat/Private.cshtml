@@ -1,0 +1,133 @@
+@model List<WebChat.Models.Message>
+@using WebChat.Models
+
+@{
+    ViewData["Title"] = "Private Chat";
+
+    var receiver = ViewBag.Receiver as ApplicationUser;
+}
+
+@if (receiver == null)
+{
+    <div class="alert alert-danger">
+        User not found.
+    </div>
+
+    return;
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4 class="mb-0">
+                Chat with @receiver.DisplayName
+            </h4>
+
+            <small>@receiver.Email</small>
+
+        </div>
+
+        <div class="card-body">
+
+            <!-- Chat History -->
+
+            <div id="chatBox" style="height:400px;
+                overflow-y:auto;
+                border:1px solid #ddd;
+                padding:10px;">
+
+                @foreach (var message in Model)
+                {
+                    <div class="mb-3">
+
+                        <strong>
+                            @(message.Sender?.DisplayName ?? message.Sender?.Email ?? message.SenderId)
+                        </strong>
+
+                        <br />
+
+                        @message.Text
+
+                        <br />
+
+                        <small class="text-muted">
+                            @message.SentDate.ToLocalTime()
+                        </small>
+
+                    </div>
+                }
+
+            </div>
+
+            <hr />
+
+            <!-- Message -->
+            <div class="input-group">
+
+                <input type="text" id="message" class="form-control" placeholder="Type your message..." />
+
+                <button id="btnSend" class="btn btn-success">
+
+                    Send
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+
+    <script>
+
+        const receiverId = "@receiver.Id";
+
+        const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/chatHub")
+        .build();
+
+        connection.on("ReceivePrivateMessage", function (sender, message) {
+
+        const chatBox = document.getElementById("chatBox");
+
+        chatBox.innerHTML +=
+        `<div class="mb-2">
+        <strong>${sender}</strong><br/>
+        ${message}
+        </div>`;
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+        });
+
+        connection.start();
+
+        document.getElementById("btnSend")
+        .addEventListener("click", function () {
+
+        const message =
+        document.getElementById("message").value;
+
+        if (message.trim() === "")
+
+        return;
+
+ 
+        connection.invoke(
+        "SendPrivateMessage",
+        receiverId,
+        message);
+
+        document.getElementById("message").value = "";
+        });
+
+    </script>
+}
